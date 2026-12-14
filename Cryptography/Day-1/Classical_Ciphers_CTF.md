@@ -1,6 +1,6 @@
 # Classical Ciphers CTF – Challenge Solutions
 
-This document explains how I solved the five challenges in `Lab1-Classical-Ciphers.zip` in simple English.
+This document explains how I solved the five challenges in `Lab1-Classical-Ciphers.zip`.
 
 ## Challenge 1 – Intercepted transmission
 
@@ -77,15 +77,7 @@ I used the repeated letters and common English word patterns to work out the let
 ThunderCipher{fr3qu3ncy_4n4lys1s_w1ns}
 ```
 
-## Final list of flags
 
-```text
-1. ThunderCipher{b4s364_1s_n0t_3ncrypt10n}
-2. ThunderCipher{3nc0d1ng_l4y3rs_4r3_n0t_s3cur1ty}
-3. ThunderCipher{c43s4r_w0uld_b3_pr0ud}
-4. ThunderCipher{v1g3n3r3_squ4r3_c0nqu3r3d}
-5. ThunderCipher{fr3qu3ncy_4n4lys1s_w1ns}
-```
 
 ## What I learned
 
