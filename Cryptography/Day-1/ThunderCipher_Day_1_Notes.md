@@ -374,98 +374,226 @@ Expected output:
 ```text
 HELLO
 ```
+# 14. Kali Linux / Termux Practical Commands
 
-### 13.6 Calculate a file's SHA-256 hash
+These commands can be practised in Kali NetHunter or Termux.
 
-```bash
-sha256sum filename.txt
-```
+## 14.1 Update Packages
 
-Run the command again after transferring the file and compare the results. Matching hashes provide evidence that the file contents are unchanged.
+Kali Linux:
+sudo apt update && sudo apt upgrade -y
 
-## 14. Additional Technical Terms
+Termux:
+pkg update && pkg upgrade -y
 
-| Term | Full form / meaning |
-|---|---|
-| KMS | Key Management System or Service; manages cryptographic keys |
-| HSM | Hardware Security Module; dedicated hardware that protects cryptographic keys |
-| TLS | Transport Layer Security; protects network communications |
-| PKI | Public Key Infrastructure; manages public-key trust and digital certificates |
-| CA | Certificate Authority; issues digital certificates |
-| RSA | Rivest–Shamir–Adleman; asymmetric cryptographic algorithm |
-| AES | Advanced Encryption Standard; symmetric encryption algorithm |
-| SHA-256 | Secure Hash Algorithm producing a 256-bit digest |
+## 14.2 Install Required Packages
 
-### Three states of data
+Kali Linux:
+sudo apt install openssl coreutils xxd -y
 
-- **Data at rest:** Data stored on disks, databases or other storage.
-- **Data in transit:** Data travelling across a network.
-- **Data in use:** Data currently being processed.
+Termux:
+pkg install openssl coreutils xxd -y
 
-All three states may require protection. Protecting data in use can require additional technologies beyond ordinary storage and transport encryption.
+## 14.3 Check OpenSSL Version
 
-## 15. Day 1 CTF Revision Checklist
+openssl version
 
-Use this checklist to track your revision:
+## 14.4 Base64 Encoding
 
-- [ ] Understand plaintext and ciphertext.
-- [ ] Know encryption and decryption.
-- [ ] Understand confidentiality, integrity and authentication.
-- [ ] Remember Kerckhoffs's Principle.
-- [ ] Understand entropy and secure random key generation.
-- [ ] Know symmetric encryption: AES and ChaCha20.
-- [ ] Know asymmetric cryptography: RSA and public/private keys.
-- [ ] Understand hashing: SHA-256 and SHA-512.
-- [ ] Know encoding versus encryption.
-- [ ] Practise Base64, hexadecimal and binary decoding.
-- [ ] Understand Caesar Cipher and ROT13.
-- [ ] Practise CyberChef operations.
+echo -n "Hello World" | base64
 
-## 16. Quick Knowledge Test
+Expected output:
+SGVsbG8gV29ybGQ=
 
-Try answering these questions without looking at the notes.
+## 14.5 Base64 Decoding
 
-1. Which type of encryption uses the same key for encryption and decryption?
-2. Which cryptographic mechanism is designed to be one-way?
-3. What does entropy represent in cryptography?
-4. Which key decrypts a message encrypted using the receiver's public key?
-5. Is Base64 encryption?
-6. What is the main purpose of Kerckhoffs's Principle?
-7. Which algorithm is commonly used for symmetric encryption?
-8. Why is Caesar Cipher easy to break?
-9. What is the purpose of a cryptographic hash?
-10. What is the difference between data at rest and data in transit?
+echo -n "SGVsbG8gV29ybGQ=" | base64 -d
 
-### Answers
+Expected output:
+Hello World
 
-1. Symmetric encryption.
-2. Hashing.
-3. Randomness and unpredictability.
-4. The corresponding private key.
-5. No. Base64 is encoding.
-6. A cryptographic system should remain secure even when its design is public, except for the secret key.
-7. AES or ChaCha20.
-8. It has only 25 possible non-zero shifts in the English alphabet.
-9. To produce a fixed-length digest used for integrity checks and other verification tasks.
-10. Data at rest is stored; data in transit is travelling across a network.
+## 14.6 Hexadecimal Encoding
 
----
+echo -n "Hello" | xxd -p
 
-## 17. Day 1 Summary
+Expected output:
+48656c6c6f
 
-The main topics covered in this class were:
+## 14.7 Hexadecimal Decoding
 
-1. Introduction to cryptography and its purpose.
-2. Four objectives: confidentiality, integrity, authentication and non-repudiation.
-3. CIA Triad.
-4. Basic encryption and decryption workflow.
-5. Kerckhoffs's Principle.
-6. Entropy and secure key generation.
-7. Symmetric encryption, asymmetric cryptography and hashing.
-8. Encoding versus encryption.
-9. Caesar Cipher.
-10. CyberChef and the ThunderCipher Classical Ciphers lab.
+echo "48656c6c6f" | xxd -r -p
 
-**Most important takeaway:** Understand the difference between encryption, hashing and encoding. Recognising these correctly is especially useful when solving classical cryptography and encoding challenges in CTF competitions.
+Expected output:
+Hello
 
-**Next class:** The instructor announced that Day 2 would focus on symmetric encryption.
+## 14.8 Binary Representation
+
+echo -n "A" | xxd -b
+
+## 11.9 Generate SHA-256 Hash
+
+echo -n "Hello" | sha256sum
+
+## 14.10 Generate SHA-512 Hash
+
+echo -n "Hello World" | sha512sum
+
+## 14.11 Hash a File
+
+echo "This is a test file" > test.txt
+
+sha256sum test.txt
+
+## 14.12 Verify File Integrity
+
+sha256sum test.txt > checksum.txt
+
+sha256sum -c checksum.txt
+
+Expected output:
+test.txt: OK
+
+## 14.13 Caesar Cipher Encryption
+
+Encrypt HELLO using a shift of +3.
+
+echo "HELLO" | tr 'A-Z' 'D-ZABC'
+
+Expected output:
+KHOOR
+
+## 14.14 Caesar Cipher Decryption
+
+Decrypt KHOOR using a shift of -3.
+
+echo "KHOOR" | tr 'D-ZABC' 'A-Z'
+
+Expected output:
+HELLO
+
+## 14.15 ROT13 Encoding
+
+echo "HELLO WORLD" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+Expected output:
+URYYB JBEYQ
+
+## 15.16 ROT13 Decoding
+
+echo "URYYB JBEYQ" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+Expected output:
+HELLO WORLD
+
+## 15.17 Reverse a String
+
+echo -n "HELLO" | rev
+
+Expected output:
+OLLEH
+
+## 13.18 URL Encoding
+
+python3 -c "import urllib.parse; print(urllib.parse.quote('Hello World!'))"
+
+Expected output:
+Hello%20World%21
+
+## 13.19 URL Decoding
+
+python3 -c "import urllib.parse; print(urllib.parse.unquote('Hello%20World%21'))"
+
+Expected output:
+Hello World!
+
+## 13.20 Generate Random Bytes in Hexadecimal
+
+openssl rand -hex 16
+
+This generates 16 random bytes represented by 32 hexadecimal characters.
+
+## 13.21 Generate Random Bytes in Base64
+
+openssl rand -base64 16
+
+## 13.22 Generate a Random 256-bit Key
+
+openssl rand -hex 32
+
+A 256-bit key contains 32 bytes.
+
+## 13.23 Generate Random Bytes
+
+openssl rand -hex 32
+
+## 13.24 AES-256 Encryption Demonstration
+
+Create a sample file:
+
+echo "This is a secret message" > message.txt
+
+Generate a random key:
+
+openssl rand -hex 32
+
+Generate a random IV:
+
+openssl rand -hex 16
+
+Set the generated values:
+
+KEY="PASTE_YOUR_64_HEX_CHARACTER_KEY"
+
+IV="PASTE_YOUR_32_HEX_CHARACTER_IV"
+
+Encrypt the file:
+
+openssl enc -aes-256-cbc -e -in message.txt -out encrypted.bin -K "$KEY" -iv "$IV"
+
+## 13.25 AES-256 Decryption Demonstration
+
+Decrypt the file using the same key and IV:
+
+openssl enc -aes-256-cbc -d -in encrypted.bin -out decrypted.txt -K "$KEY" -iv "$IV"
+
+View the decrypted message:
+
+cat decrypted.txt
+
+Expected output:
+This is a secret message
+
+Note: AES-CBC does not provide authentication. This is an educational demonstration, not a recommended design for protecting real-world data.
+
+## 13.26 ⁹7XOR Operation Using Python
+
+python3 -c "print(''.join(chr(ord(c)^ord('K')) for c in 'HELLO'))"
+
+## 13.27 XOR Encryption and Decryption
+
+python3 - <<'PY'
+plaintext = "HELLO"
+key = "K"
+
+ciphertext = bytes([ord(c) ^ ord(key) for c in plaintext])
+print("Encrypted (hex):", ciphertext.hex())
+
+decrypted = bytes([b ^ ord(key) for b in ciphertext])
+print("Decrypted:", decrypted.decode())
+PY
+
+## 13.28 View File Contents
+
+cat message.txt
+
+## 13.29 List Files
+
+ls -la
+
+## 13.30 Identify File Type
+
+file encrypted.bin
+
+## 13.31 View Hexadecimal File Contents
+
+xxd encrypted.bin
