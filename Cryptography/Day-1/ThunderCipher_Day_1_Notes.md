@@ -478,55 +478,55 @@ echo "HELLO WORLD" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 Expected output:
 URYYB JBEYQ
 
-## 15.16 ROT13 Decoding
+## 14.16 ROT13 Decoding
 
 echo "URYYB JBEYQ" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 
 Expected output:
 HELLO WORLD
 
-## 15.17 Reverse a String
+## 14.17 Reverse a String
 
 echo -n "HELLO" | rev
 
 Expected output:
 OLLEH
 
-## 13.18 URL Encoding
+## 14.18 URL Encoding
 
 python3 -c "import urllib.parse; print(urllib.parse.quote('Hello World!'))"
 
 Expected output:
 Hello%20World%21
 
-## 13.19 URL Decoding
+## 14.19 URL Decoding
 
 python3 -c "import urllib.parse; print(urllib.parse.unquote('Hello%20World%21'))"
 
 Expected output:
 Hello World!
 
-## 13.20 Generate Random Bytes in Hexadecimal
+## 14.20 Generate Random Bytes in Hexadecimal
 
 openssl rand -hex 16
 
 This generates 16 random bytes represented by 32 hexadecimal characters.
 
-## 13.21 Generate Random Bytes in Base64
+## 14.21 Generate Random Bytes in Base64
 
 openssl rand -base64 16
 
-## 13.22 Generate a Random 256-bit Key
+## 14.22 Generate a Random 256-bit Key
 
 openssl rand -hex 32
 
 A 256-bit key contains 32 bytes.
 
-## 13.23 Generate Random Bytes
+## 14.23 Generate Random Bytes
 
 openssl rand -hex 32
 
-## 13.24 AES-256 Encryption Demonstration
+## 14.24 AES-256 Encryption Demonstration
 
 Create a sample file:
 
@@ -550,7 +550,7 @@ Encrypt the file:
 
 openssl enc -aes-256-cbc -e -in message.txt -out encrypted.bin -K "$KEY" -iv "$IV"
 
-## 13.25 AES-256 Decryption Demonstration
+## 14.25 AES-256 Decryption Demonstration
 
 Decrypt the file using the same key and IV:
 
@@ -565,11 +565,11 @@ This is a secret message
 
 Note: AES-CBC does not provide authentication. This is an educational demonstration, not a recommended design for protecting real-world data.
 
-## 13.26 ⁹7XOR Operation Using Python
+## 14.26 ⁹7XOR Operation Using Python
 
 python3 -c "print(''.join(chr(ord(c)^ord('K')) for c in 'HELLO'))"
 
-## 13.27 XOR Encryption and Decryption
+## 14.27 XOR Encryption and Decryption
 
 python3 - <<'PY'
 plaintext = "HELLO"
@@ -582,18 +582,18 @@ decrypted = bytes([b ^ ord(key) for b in ciphertext])
 print("Decrypted:", decrypted.decode())
 PY
 
-## 13.28 View File Contents
+## 14.28 View File Contents
 
 cat message.txt
 
-## 13.29 List Files
+## 14.29 List Files
 
 ls -la
 
-## 13.30 Identify File Type
+## 14.30 Identify File Type
 
 file encrypted.bin
 
-## 13.31 View Hexadecimal File Contents
+## 14.31 View Hexadecimal File Contents
 
 xxd encrypted.bin
