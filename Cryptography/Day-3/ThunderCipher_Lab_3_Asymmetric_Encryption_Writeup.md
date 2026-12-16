@@ -1,13 +1,4 @@
-# ThunderCipher Lab 3 — Asymmetric Encryption
-
-**Difficulty:** Easy  
-**Author:** p4nth3r  
-**Result:** 5/5 flags recovered
-
-This write-up explains the five Lab 3 challenges in beginner-friendly language. It covers the mathematical idea behind each solution and provides Python examples that can be adapted to the values in the challenge files.
-
-> Run these techniques only against challenge files and systems you are authorized to test.
-
+# Lab 3 — Asymmetric Encryption
 ---
 
 ## Table of Contents
@@ -685,17 +676,3 @@ S=B^a\bmod p=A^b\bmod p
 \]
 
 ---
-
-## Final Takeaway
-
-Lab 3 demonstrates that cryptographic algorithms can fail when they are implemented with weak parameters or unsafe practices.
-
-The five challenges covered:
-
-1. Calculating an RSA private key when the prime factors are known.
-2. Recovering an RSA message using an integer cube root.
-3. Factoring an RSA modulus when its prime factors are too close.
-4. Recovering a message from two ciphertexts that reuse the same RSA modulus.
-5. Recovering a Diffie–Hellman shared secret using a discrete logarithm attack.
-
-**Completed: 5/5 flags.**
