@@ -1,13 +1,5 @@
 # ThunderCipher Lab 4 — Hashing and Signatures
 
-**Difficulty:** Easy  
-**Challenge archive:** `Lab4-Hashing-and-Signatures.zip`  
-**Result:** 5/5 flags recovered and checked against the supplied challenge files.
-
-This write-up follows the five questions in the lab. It explains the techniques, gives reproducible Python/OpenSSL examples, and records the recovered flags.
-
-> Run these exercises only against the supplied lab files or systems you are authorized to test.
-
 ---
 
 ## Table of Contents
@@ -661,52 +653,3 @@ python -m pip install cryptography
 | `hashlib.sha256(data).hexdigest()` | Returns the digest as hexadecimal text |
 
 ---
-
-## 7. Quick Revision
-
-| Question | Topic | Main weakness or technique |
-|---|---|---|
-| 1 | Hash identification | Weak passwords matched against MD5, SHA-1 and SHA-256 |
-| 2 | Salted PIN | Small six-digit search space |
-| 3 | HMAC | Weak four-character secret key |
-| 4 | RSA signatures | Verify each signature against the trusted public key |
-| 5 | ECDSA | Reused nonce exposes the private key |
-
-### Important concepts
-
-**Hashing:** A one-way transformation that produces a fixed-length digest.
-
-**Salt:** A random value added to a password before password hashing. It prevents simple precomputed-table reuse but does not make a short PIN unguessable.
-
-**HMAC:** A keyed message authentication code that provides message integrity and authenticity, not encryption.
-
-**Digital signature:** A cryptographic mechanism used to verify that data matches a signature created by the corresponding private key.
-
-**Nonce:** A value intended for one-time use. Reusing an ECDSA nonce for different messages can expose the private key.
-
-**AES-CBC:** A block cipher mode that uses an initialization vector. The IV is not the encryption key.
-
----
-
-## Final Flag List
-
-```text
-FLAG 1:
-ThunderCipher{sunshine_dragon_princess}
-
-FLAG 2:
-ThunderCipher{s4lt_c4nt_s4v3_sh0rt_p1ns_120728}
-
-FLAG 3:
-ThunderCipher{w34k_hm4c_k3y_upxe}
-
-FLAG 4:
-ThunderCipher{0nly_tru5t_v3r1f13d_s1gn4tur3s}
-
-FLAG 5:
-ThunderCipher{r3us3d_n0nc3_l34ks_3cdsa_k3y}
-```
-
-**Lab 4 completed: 5/5 flags.**
-
-The main lesson is that strong cryptographic algorithms can still fail when passwords are weak, secrets are guessable, signatures are not verified, or cryptographic nonces are reused.
