@@ -1,10 +1,5 @@
 # ThunderCipher Day 4 — Password Security, Hashing and HMAC
 
-**Session instructor:** Deepmala Singh  
-**Topics:** Password security, cryptographic hash functions, password verification, hash-cracking concepts, salting, SHA-256 and HMAC  
-**Notes basis:** The session outline and close paraphrase supplied by the learner.
-
-> Use these techniques only with sample data, challenge files, or systems you are authorized to test.
 
 ## Table of Contents
 
@@ -544,66 +539,3 @@ print(tag)
 ```
 
 ---
-
-## 11. Quick Revision
-
-| Term | Meaning |
-|---|---|
-| Hash function | Converts input data into a fixed-length digest |
-| Digest | Output produced by a hash function |
-| One-way | Designed to make recovering the input infeasible |
-| Collision | Two different inputs produce the same digest |
-| Preimage | An input that produces a given hash |
-| Avalanche effect | A small input change causes a large output change |
-| Salt | Random value added to a password before hashing |
-| Brute force | Systematically tries possible candidates |
-| Dictionary attack | Tries likely passwords from a candidate list |
-| SHA-256 | A 256-bit cryptographic hash from the SHA-2 family |
-| HMAC | A keyed message authentication code |
-| Integrity | Assurance that data has not been changed |
-| Authentication | Verification of identity or message origin |
-
-### Quick questions
-
-**1. Can a hash normally be decrypted?**  
-No. Hash functions are designed to be one-way. Candidate inputs can be tested, but there is no general decryption operation.
-
-**2. Why should passwords not be stored in plaintext?**  
-A database leak would expose users' actual passwords immediately.
-
-**3. Why is a salt used?**  
-A unique random salt makes identical passwords produce different stored password hashes and prevents simple precomputed-table reuse.
-
-**4. Does a salt make a weak PIN impossible to crack?**  
-No. A small PIN space can still be searched offline if an attacker has the hash and salt.
-
-**5. Why is MD5 unsuitable for modern security?**  
-Practical collision attacks have broken its collision-resistance property.
-
-**6. Is SHA-256 recommended for direct password storage?**  
-No. Use a dedicated password-hashing function such as Argon2id, scrypt, bcrypt or PBKDF2.
-
-**7. What does HMAC provide?**  
-Message integrity and authentication for parties that share a secret key. It does not encrypt the message.
-
-**8. What is the difference between brute force and dictionary attacks?**  
-Brute force systematically tries combinations; a dictionary attack tries a selected list of likely passwords.
-
----
-
-## 12. Day 4 Takeaways
-
-Day 4 introduces the security concepts behind password storage and message authentication.
-
-The key lessons are:
-
-1. Hashing is one-way; it is not encryption.
-2. MD5 and SHA-1 should not be used for new security-sensitive applications.
-3. SHA-256 is useful for general cryptographic hashing, but it is too fast to use alone for password storage.
-4. Passwords should be stored using a dedicated password-hashing function, a unique random salt and appropriate work parameters.
-5. Brute-force and dictionary attacks exploit weak or predictable passwords.
-6. A salt prevents simple precomputed-table reuse, but it does not make a weak password unguessable.
-7. HMAC-SHA256 authenticates data and detects tampering; it does not hide the data.
-8. Python's `hashlib` and `hmac` modules provide standard tools for practicing these concepts.
-
-**Next:** Day 4 Lab — inspect the supplied challenge files, identify the hash formats and salt construction, solve each task, and verify every recovered flag against the expected `ThunderCipher{...}` format.
