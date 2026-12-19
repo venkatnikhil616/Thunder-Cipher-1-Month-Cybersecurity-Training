@@ -1,14 +1,9 @@
 # ThunderCipher – Day 5 Class Notes
 ## PKI, Digital Signatures, ECDSA, X.509 Certificates, and TLS
 
-> **Source:** Day 5 class transcript supplied by the user.  
-> **Purpose:** Beginner-friendly study notes based on the topics and demonstrations covered in the class. The notes preserve the instructor's sequence and distinguish topics that were introduced from topics deferred to a later session.
-
 ---
 
-## 1. Day 5 overview
-
-Day 5 focused on important cryptography topics used to establish trust and protect communication over networks:
+## 1. Day 5
 
 - Public Key Infrastructure (PKI)
 - Digital signatures
@@ -17,10 +12,6 @@ Day 5 focused on important cryptography topics used to establish trust and prote
 - Certificate Authorities (CAs) and certificate verification
 - Transport Layer Security (TLS) and HTTPS
 - OpenSSL for inspecting and verifying certificates
-
-The instructor also revisited Question 5 from the previous hashing lab. That question involved recovering an ECDSA private key after a signature nonce was reused.
-
-The instructor said the remaining sessions would cover real-world cryptographic attacks and case scenarios, followed by an introduction to post-quantum cryptography. The TLS handshake was mentioned but deferred to the next session.
 
 ---
 
@@ -576,18 +567,3 @@ cd /path/to/challenge
 13. OpenSSL can inspect X.509 certificates and verify certificates against a CA file.
 
 ---
-
-## 15. Topics deferred or not fully covered in this transcript
-
-The instructor indicated that the following would be addressed later or left for practice:
-
-- The TLS handshake: deferred to the next session.
-- Real-world cryptographic attacks and case studies: planned for a later session.
-- Post-quantum cryptography: planned as a future topic.
-- Lab Question 3 and Question 4: not demonstrated in this session because of time constraints; students were asked to attempt them independently or revisit them later.
-
-The transcript does not contain a complete TLS handshake explanation or the full Python code/formulas for the ECDSA nonce-recovery exercise.
-
----
-
-**End of Day 5 class notes.**
