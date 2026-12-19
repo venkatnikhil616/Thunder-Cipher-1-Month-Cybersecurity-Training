@@ -1,14 +1,5 @@
 # ThunderCipher – Day 5: PKI & Certificates
 
-## Challenge information
-
-- **Lab:** Lab 5 – PKI & Certificates
-- **Difficulty:** Easy
-- **Author:** p4nth3r
-- **Flag format:** `ThunderCipher{...}`
-
-This document records the four flags captured during Day 5. Question 3's decryption procedure is documented from the successful terminal output. Questions 1, 2, and 4 are recorded from the earlier challenge-solving results.
-
 ---
 
 ## Question 1 – Extract information from an X.509 certificate
@@ -108,16 +99,6 @@ The challenge involved a weakness caused by RSA certificates sharing a prime fac
 **Concept:** RSA security depends on the difficulty of factoring the public modulus. If two RSA moduli share a prime factor, a greatest-common-divisor (GCD) calculation can reveal that factor and undermine the affected private key.
 
 ---
-
-## Day 5 flag summary
-
-| Question | Topic | Flag |
-|---|---|---|
-| 1 | X.509 certificate fields | `ThunderCipher{x509_f13lds_h1d3_s3cr3ts}` |
-| 2 | Root CA and certificate trust | `ThunderCipher{ch41n_0f_trust_v3r1f13d}` |
-| 3 | Weak private-key passphrase and RSA-OAEP | `ThunderCipher{w34k_p4ssphr4s3_w34k_pr1v4t3_k3y}` |
-| 4 | Shared RSA primes and private-key recovery | `ThunderCipher{sh4r3d_pr1m3s_br34k_c3rt1f1c4t3s}` |
-
 ---
 
 ## Key takeaways
