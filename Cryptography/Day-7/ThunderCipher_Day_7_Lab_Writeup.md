@@ -1,11 +1,5 @@
 # ThunderCipher – Day 7 Final Cryptography Challenge
 
-**Author:** p4nth3r  
-**Difficulty:** Easy  
-**Challenges:** 4  
-**Archive:** `Lab7-Final-Challenge.zip`
-
-This write-up documents the four challenges using the files supplied in the archive. All four flags below were recovered from the provided challenge data.
 
 ---
 
@@ -298,22 +292,3 @@ ThunderCipher{y0u_0p3n3d_th3_thund3r_v4ult}
 ```
 
 ---
-
-## Final flag summary
-
-| # | Challenge | Verified flag |
-|---|---|---|
-| 1 | Matryoshka | `ThunderCipher{m4tryoshk4_d0lls_4ll_th3_w4y_d0wn}` |
-| 2 | Intern's RSA | `ThunderCipher{sm00th_mult1_pr1m3_rs4}` |
-| 3 | Unknown LCG ciphertext | `ThunderCipher{l1n34r_c0ngru3nc3_1s_pr3d1ct4bl3}` |
-| 4 | The Thunder Vault | `ThunderCipher{y0u_0p3n3d_th3_thund3r_v4ult}` |
-
-**Completion:** 4/4 flags recovered from the supplied archive.
-
-## Key lessons
-
-1. Encoded data can contain several nested representations; inspect each output before choosing the next decoder.
-2. RSA security depends on the difficulty of factoring the modulus. Multi-prime moduli made from small factors are not secure.
-3. LCGs are not cryptographically secure pseudorandom generators. Known plaintext can expose their output states and reveal their parameters.
-4. RSA encryption without padding can be catastrophically unsafe, especially with a small public exponent and a sufficiently small message.
-5. A secure cipher such as AES does not protect a system if key wrapping, randomness, or protocol design is weak.
