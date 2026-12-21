@@ -463,8 +463,7 @@ PKI stands for **Public Key Infrastructure**.
 
 It supports the management and validation of public-key identities and digital certificates.
 
-### Day 6 vulnerabilities
-The instructor revisited implementation weaknesses and attacks including padding oracles, weak randomness, and RSA-related attacks.
+
 
 ---
 
@@ -484,57 +483,3 @@ The instructor revisited implementation weaknesses and attacks including padding
 12. Harvest Now, Decrypt Later is a reason to plan long-term cryptographic migration.
 
 ---
-
-# Quick revision questions
-
-**1. What is a protocol-level attack?**  
-An attack against the way systems establish or conduct communication, rather than necessarily breaking the cipher itself.
-
-**2. What is a downgrade attack?**  
-An attempt to force a connection to use an older or weaker protocol or cryptographic configuration.
-
-**3. What does TLS stand for?**  
-Transport Layer Security.
-
-**4. What is a compression oracle?**  
-A side channel in which observable compression behaviour can reveal information about secret data.
-
-**5. What is a replay attack?**  
-Capturing and resending a previously valid message or request.
-
-**6. What does 0-RTT mean?**  
-Zero round-trip time; it allows early data during certain resumed TLS connections.
-
-**7. What is E2EE?**  
-End-to-end encryption: data is encrypted at the sender's endpoint and decrypted at the intended recipient's endpoint.
-
-**8. What is a ratchet?**  
-A mechanism that evolves cryptographic keys as communication progresses.
-
-**9. What is Zero Trust?**  
-A security model that does not trust users, devices, or requests by default and requires explicit verification.
-
-**10. What is mTLS?**  
-Mutual TLS, where both communicating sides authenticate using certificates.
-
-**11. What is cryptographic agility?**  
-The ability to replace or upgrade cryptographic algorithms and protocols without redesigning the whole system.
-
-**12. What is post-quantum cryptography?**  
-Cryptography designed to resist attacks from both classical computers and sufficiently capable quantum computers.
-
-**13. What is Harvest Now, Decrypt Later?**  
-Collecting encrypted data now with the intention of decrypting it in the future.
-
-**14. What does PKI stand for?**  
-Public Key Infrastructure.
-
----
-
-## Accuracy and lab-status note
-
-These notes are based on the uploaded Day 7 class transcript. Some explanations are clarified for readability, and the distinction between post-quantum cryptography and quantum cryptography is made explicit.
-
-The transcript does not include the original Day 7 lab archive, the complete values for the RSA question, or all four official flags. Those details should be verified from the actual lab files. No missing flag has been guessed.
-
-**End of Day 7 – End of the Cryptography Track (Track 1).**
