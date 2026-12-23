@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARC Digital Twin — Connected Vehicle Lab</title>
+<style>
+:root{--bg:#07111e;--panel:#0d1b2b;--panel2:#102237;--line:#20364b;--muted:#8ea4b9;--text:#e9f2fa;--cyan:#37d7e8;--blue:#3688ff;--amber:#ffb84d;--green:#3bd49b;--red:#ff5f68;--purple:#9a85ff;--shadow:0 16px 44px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% -20%,#16344d 0,#091626 48%,#050c15 100%);color:var(--text);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1600px;margin:auto;padding:22px 24px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#173b56,#0c2338);border:1px solid #2b6178;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:17px;box-shadow:0 0 26px #37d7e81c}.brand h1{font-size:17px;margin:0;letter-spacing:.08em}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0;letter-spacing:.12em;text-transform:uppercase}.topmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#0d1a29;border-radius:999px;padding:7px 11px;color:#b4c7d8;font-size:11px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #3bd49b}.titleRow{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 0 16px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-weight:800}.titleRow h2{font-size:24px;margin:4px 0 0;letter-spacing:-.03em}.subtitle{color:var(--muted);font-size:12px;margin-top:5px}.layout{display:grid;grid-template-columns:255px minmax(420px,1fr) 290px;gap:14px;align-items:stretch}.panel{background:linear-gradient(180deg,#102236ed,#0b1928f5);border:1px solid #20384e;border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.panelHead{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;border-bottom:1px solid #20364a}.panelHead h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#dbeaf7}.panelHead small{font-size:10px;color:var(--muted)}.panelBody{padding:14px}.phone{border:1px solid #35536e;background:linear-gradient(160deg,#132a42,#091725);border-radius:20px;padding:12px;position:relative;overflow:hidden}.phone:before{content:"";position:absolute;width:130px;height:130px;background:#31cde91a;filter:blur(32px);top:-55px;right:-35px}.phoneTop{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a8bed1;position:relative}.phoneBrand{font-size:12px;font-weight:800;color:#eef8ff;margin-top:13px;position:relative}.phoneVehicle{color:var(--muted);font-size:10px;margin-top:2px;position:relative}.phoneCar{height:92px;display:grid;place-items:center;position:relative}.miniCar{width:90px;height:44px;border:1px solid #4f89a8;border-radius:17px;background:linear-gradient(90deg,#1c4966,#245d78,#16364e);box-shadow:0 0 25px #37d7e829;position:relative}.miniCar:before{content:"";position:absolute;left:24px;right:24px;top:5px;bottom:5px;border-radius:10px;background:#0e2539;border:1px solid #41647c}.miniCar:after{content:"";position:absolute;left:-7px;right:-7px;top:10px;bottom:10px;border-left:5px solid #0a1420;border-right:5px solid #0a1420}.lockState{font-size:10px;text-align:center;color:var(--green);margin-top:-4px;position:relative}.phoneBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;position:relative}.btn{border:1px solid #2a465d;background:#142b40;border-radius:10px;padding:10px 9px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;transition:.18s}.btn:hover{border-color:#4d90b1;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#0d7188,#12536f);border-color:#2ba4bd;color:#edfdff}.btn.active{border-color:#37d7e8;background:#123c4d;color:#bdf8ff;box-shadow:inset 0 0 0 1px #37d7e822}.btn.danger.active{border-color:#ff6672;background:#49242d;color:#ffdadd}.btn.green.active{border-color:#3bd49b;background:#143c35;color:#c8ffeb}.btn.wide{grid-column:1/-1}.sectionLabel{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#88a6be;font-weight:800;margin:17px 0 9px}.quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controlTile{border:1px solid #20394e;background:#0d1e2f;border-radius:11px;padding:10px;text-align:left;min-height:61px}.controlTile .tileIcon{font-size:16px;display:block;margin-bottom:5px}.controlTile b{font-size:11px;display:block}.controlTile span{font-size:9px;color:var(--muted)}.controlTile.active{border-color:#2b9bb0;background:#103447}.vehiclePanel{min-height:730px;position:relative;background:radial-gradient(ellipse at center,#102a41 0,#0a1b2c 55%,#091726 100%)}.stageHead{position:absolute;top:14px;left:17px;right:17px;display:flex;justify-content:space-between;align-items:center;z-index:4;pointer-events:none}.stageHead>*{pointer-events:auto}.stageTag{font-size:10px;color:#9bb2c8;letter-spacing:.13em;text-transform:uppercase}.liveTag{font-size:10px;border:1px solid #24534d;background:#0f302c;color:#8df0c5;padding:5px 8px;border-radius:999px;display:flex;gap:6px;align-items:center}.stage{height:100%;min-height:730px;position:relative;overflow:hidden;background-image:linear-gradient(#26435a18 1px,transparent 1px),linear-gradient(90deg,#26435a18 1px,transparent 1px);background-size:32px 32px}.road{position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:min(72%,430px);background:linear-gradient(90deg,#101f2c,#14283a 15%,#14283a 85%,#101f2c);border-left:1px solid #31516a;border-right:1px solid #31516a;opacity:.74}.road:before,.road:after{content:"";position:absolute;top:-70px;bottom:-70px;width:3px;background:repeating-linear-gradient(to bottom,#8ea8bd 0 22px,transparent 22px 46px);opacity:.35}.road:before{left:50%}.road:after{left:15px;width:1px;background:repeating-linear-gradient(to bottom,#52738c 0 5px,transparent 5px 15px)}.roadEdge{position:absolute;right:15px;top:0;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,#52738c 0 5px,transparent 5px 15px)}.roadFlow{position:absolute;left:0;right:0;top:0;height:100%;background:repeating-linear-gradient(to bottom,transparent 0 95px,#2e516b22 96px 98px,transparent 99px 190px);animation:roadMove 2.5s linear infinite;opacity:0}.stage.moving .roadFlow{opacity:1}.stage.reverse .roadFlow{animation-name:roadMoveReverse}@keyframes roadMove{to{background-position:0 190px}}@keyframes roadMoveReverse{to{background-position:0 -190px}}.carWrap{position:absolute;left:50%;top:50%;width:330px;height:570px;transform:translate(-50%,-48%);transition:transform .25s ease;z-index:2}.carSvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 25px #0009)}.carShell{fill:url(#bodyGrad);stroke:#76b9d0;stroke-width:2}.carRoof{fill:url(#glassGrad);stroke:#4e829e;stroke-width:1.8}.glass{fill:#102b40;stroke:#42748c;stroke-width:1.2}.wheel{fill:#05090e;stroke:#35485a;stroke-width:2}.wheelRim{fill:#1b2d3d;stroke:#5d8298;stroke-width:1.4}.wheelSpoke{stroke:#7794a8;stroke-width:1.4;stroke-linecap:round}.lamp{fill:#81dcf0;stroke:#c1f5ff;stroke-width:1.5;filter:drop-shadow(0 0 5px #66dbff)}.tailLamp{fill:#692631;stroke:#bd5360;stroke-width:1.5}.turnLamp{fill:#63431e;stroke:#f3a438;stroke-width:1.4}.turnLamp.on{fill:#ffb52e;filter:drop-shadow(0 0 11px #ffb52e)}.headlampBeam{fill:url(#beamGrad);opacity:0;transition:opacity .2s}.headlampBeam.on{opacity:.7}.brakeLamp.on{fill:#ff293c;filter:drop-shadow(0 0 10px #ff2337)}.doorOutline{stroke:#5c8aa4;stroke-width:2;fill:none}.doorLeaf{stroke:#a4c9d8;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .2s}.doorLeaf.open{opacity:1}.carLabel{font-size:9px;fill:#a6c9da;letter-spacing:1.5px}.carHotspot{fill:#37d7e8;opacity:0;cursor:pointer}.carHotspot:hover{opacity:.22}.vehicleBadge{position:absolute;z-index:3;background:#0d1d2cdd;border:1px solid #31536c;border-radius:9px;padding:7px 9px;font-size:10px;color:#c4d8e8;box-shadow:0 6px 18px #0004}.vehicleBadge strong{color:#f0f8ff}.badgeFront{left:calc(50% + 180px);top:21%}.badgeRear{left:calc(50% - 220px);bottom:18%}.badgeSide{left:calc(50% + 175px);bottom:33%}.calloutLine{position:absolute;z-index:1;border-top:1px dashed #5e8198;width:90px;opacity:.65}.metricsFloat{position:absolute;left:17px;bottom:17px;z-index:4;display:flex;gap:8px;flex-wrap:wrap}.metricChip{border:1px solid #29445a;background:#0b1928db;border-radius:9px;padding:8px 10px;min-width:85px}.metricChip small{display:block;color:#8ea6bb;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.metricChip b{display:block;font-size:14px;margin-top:2px}.rightPanel .panelBody{padding:13px}.gaugeBox{border:1px solid #243f54;border-radius:13px;background:#091827;padding:12px;margin-bottom:10px}.gaugeHead{display:flex;justify-content:space-between;color:#a9bfd1;font-size:10px}.speedRead{display:flex;align-items:baseline;gap:7px;justify-content:center;padding:9px 0 4px}.speedRead strong{font-size:46px;line-height:1;letter-spacing:-.05em}.speedRead span{font-size:10px;color:var(--muted);text-transform:uppercase}.gaugeBar{height:5px;border-radius:9px;background:#1d3347;overflow:hidden;margin-top:8px}.gaugeBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#36d7e8,#3688ff);transition:width .15s}.subMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.miniMetric{border:1px solid #213b50;background:#0b1a29;border-radius:10px;padding:9px}.miniMetric small{font-size:9px;color:var(--muted);display:block}.miniMetric b{font-size:15px;display:block;margin-top:4px}.controlBlock{border:1px solid #213a50;background:#0b1a29;border-radius:12px;padding:11px;margin-top:9px}.controlTop{display:flex;justify-content:space-between;gap:8px;align-items:center}.controlTop b{font-size:11px}.controlTop span{color:var(--cyan);font-size:10px;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--cyan);margin:12px 0 3px;cursor:pointer}.rangeLabels{display:flex;justify-content:space-between;color:#718ba2;font-size:9px}.pedals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pedal{border:1px solid #29445b;background:linear-gradient(180deg,#193148,#0d1d2d);border-radius:11px;padding:10px 7px;text-align:center}.pedal .pedalVal{font-size:20px;font-weight:800}.pedal small{font-size:9px;color:#91a9bd;letter-spacing:.12em}.pedal .pedalBar{height:4px;background:#2b4051;margin-top:8px;border-radius:9px;overflow:hidden}.pedal .pedalBar i{display:block;height:100%;width:0;background:var(--amber)}.pedal.brake .pedalBar i{background:var(--red)}.modeRow{display:flex;gap:5px;margin-top:9px}.modeBtn{flex:1;border:1px solid #29455c;background:#102338;border-radius:8px;padding:7px 3px;font-size:10px;color:#a8bed0}.modeBtn.active{border-color:#37d7e8;background:#103a4a;color:#c2f8ff}.bottomGrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:14px}.bottomPanel{min-height:190px}.toggleList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.toggle{border:1px solid #254056;background:#0b1c2b;border-radius:10px;padding:10px 8px;text-align:center}.toggle .ico{font-size:17px;display:block;margin-bottom:4px}.toggle b{display:block;font-size:10px}.toggle small{font-size:9px;color:var(--muted)}.toggle.active{border-color:#b17a2c;background:#302615;color:#ffe0a5}.toggle.active.blue{border-color:#348eae;background:#102f40;color:#bdf4ff}.toggle.active.red{border-color:#a54d58;background:#351b25;color:#ffd2d6}.hvacRow{display:flex;align-items:center;justify-content:space-between;gap:12px}.tempValue{font-size:28px;font-weight:800}.tempValue small{font-size:10px;color:var(--muted)}.fanBtns{display:flex;gap:5px}.fanBtns button{border:1px solid #2a465d;background:#102338;border-radius:7px;padding:6px 9px;font-size:10px}.fanBtns button.active{border-color:#37d7e8;color:#bbf9ff;background:#10394a}.eventList{max-height:135px;overflow:auto;display:flex;flex-direction:column;gap:6px}.event{display:flex;gap:8px;align-items:start;font-size:10px;color:#b4c6d5;border-bottom:1px solid #1b3144;padding-bottom:5px}.event time{color:#7090a8;font-variant-numeric:tabular-nums}.event i{width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-top:4px;flex:none}.event.warn i{background:var(--amber)}.event.good i{background:var(--green)}.footerNote{color:#6f879d;font-size:10px;margin-top:14px;display:flex;justify-content:space-between;gap:12px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);padding:10px 15px;border:1px solid #3a627e;background:#10283b;color:#def8ff;border-radius:10px;box-shadow:var(--shadow);font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:1150px){.layout{grid-template-columns:230px minmax(350px,1fr)}.rightPanel{grid-column:1/-1}.rightPanel .panelBody{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rightPanel .panelHead{grid-column:1/-1}.gaugeBox,.controlBlock{margin:0}.bottomGrid{grid-template-columns:1fr 1fr}.bottomPanel:last-child{grid-column:1/-1}}
+@media(max-width:760px){.app{padding:14px}.topbar{align-items:flex-start}.topmeta{justify-content:flex-end}.layout{grid-template-columns:1fr}.vehiclePanel{grid-row:1}.stage,.vehiclePanel{min-height:640px}.carWrap{width:270px;height:500px}.badgeFront,.badgeRear,.badgeSide{display:none}.rightPanel{grid-column:auto}.rightPanel .panelBody{display:block}.rightPanel .gaugeBox,.rightPanel .controlBlock{margin-bottom:9px}.bottomGrid{grid-template-columns:1fr}.bottomPanel:last-child{grid-column:auto}.titleRow h2{font-size:20px}.metricsFloat{left:9px;bottom:9px}.metricChip{min-width:72px;padding:6px 8px}.metricChip b{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">ARC</div><div><h1>VEHICLE DIGITAL TWIN</h1><p>Connected Vehicle Learning Lab</p></div></div>
+    <div class="topmeta"><div class="pill"><span class="dot"></span> SIMULATION ONLINE</div><div class="pill">MODEL <b style="color:#e9f5ff">ARC-SEDAN / DEMO-01</b></div><div class="pill" id="clock">--:--:--</div></div>
+  </header>
+  <div class="titleRow"><div><div class="eyebrow">Interactive vehicle environment</div><h2>Explore the vehicle. Operate every system.</h2><div class="subtitle">A top-down digital twin with live controls for body, driving, lighting and climate functions.</div></div><button class="btn" id="resetAll">↺ Reset vehicle</button></div>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panelHead"><h3>Mobile companion</h3><small>REMOTE ACCESS</small></div>
+      <div class="panelBody">
+        <div class="phone">
+          <div class="phoneTop"><span>9:41 ▪▪▪</span><span>◉ LTE &nbsp; 87%</span></div>
+          <div class="phoneBrand">ARC CONNECT</div><div class="phoneVehicle">Connected vehicle · Demo Sedan</div>
+          <div class="phoneCar"><div class="miniCar"></div></div>
+          <div class="lockState" id="phoneLockState">● VEHICLE LOCKED</div>
+          <div class="phoneBtns">
+            <button class="btn primary" id="phoneUnlock">◉ Unlock</button><button class="btn" id="phoneLock">▣ Lock</button>
+            <button class="btn" id="phoneStart">⏻ Remote start</button><button class="btn" id="phoneHorn">♬ Flash / horn</button>
+            <button class="btn wide" id="phoneLocate">⌖ Locate vehicle</button>
+          </div>
+        </div>
+        <div class="sectionLabel">Vehicle access</div>
+        <div class="quickGrid">
+          <button class="controlTile" id="openAll"><span class="tileIcon">🚪</span><b>Open doors</b><span>All door panels</span></button>
+          <button class="controlTile" id="closeAll"><span class="tileIcon">▣</span><b>Close doors</b><span>All door panels</span></button>
+          <button class="controlTile" id="windowsDown"><span class="tileIcon">▤</span><b>Windows down</b><span>All windows</span></button>
+          <button class="controlTile" id="windowsUp"><span class="tileIcon">▥</span><b>Windows up</b><span>All windows</span></button>
+        </div>
+        <div class="sectionLabel">Select a door on the twin</div>
+        <div class="quickGrid">
+          <button class="controlTile" data-door="fl"><span class="tileIcon">↖</span><b>Front left</b><span class="doorState" id="state-fl">Closed · Locked</span></button>
+          <button class="controlTile" data-door="fr"><span class="tileIcon">↗</span><b>Front right</b><span class="doorState" id="state-fr">Closed · Locked</span></button>
+          <button class="controlTile" data-door="rl"><span class="tileIcon">↙</span><b>Rear left</b><span class="doorState" id="state-rl">Closed · Locked</span></button>
+          <button class="controlTile" data-door="rr"><span class="tileIcon">↘</span><b>Rear right</b><span class="doorState" id="state-rr">Closed · Locked</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel vehiclePanel">
+      <div class="stageHead"><div class="stageTag">TOP VIEW · LIVE VEHICLE STATE</div><div class="liveTag"><span class="dot"></span><span id="twinStatus">PARKED</span></div></div>
+      <div class="stage" id="stage">
+        <div class="road"><div class="roadFlow"></div><div class="roadEdge"></div></div>
+        <div class="vehicleBadge badgeFront"><strong>FRONT</strong><br>Lighting · Steering</div>
+        <div class="vehicleBadge badgeRear"><strong>REAR</strong><br>Brake · Tail lamps</div>
+        <div class="vehicleBadge badgeSide"><strong>BODY SYSTEM</strong><br>Doors · Windows</div>
+        <div class="carWrap" id="carWrap">
+          <svg class="carSvg" viewBox="0 0 330 570" role="img" aria-label="Top-down digital twin of a connected sedan">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6d8fa5"/><stop offset=".18" stop-color="#294e68"/><stop offset=".48" stop-color="#17364f"/><stop offset=".78" stop-color="#32617b"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+              <linearGradient id="glassGrad" x1="0" x2="1"><stop stop-color="#163d56"/><stop offset=".5" stop-color="#0d2539"/><stop offset="1" stop-color="#20445b"/></linearGradient>
+              <linearGradient id="beamGrad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c7f5ff" stop-opacity=".35"/><stop offset="1" stop-color="#8ce6ff" stop-opacity="0"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Headlight beams -->
+            <path id="beamL" class="headlampBeam" d="M91 87 L15 8 L115 8 L126 88Z" fill="url(#beamGrad)"/><path id="beamR" class="headlampBeam" d="M239 87 L215 8 L315 8 L239 88Z" fill="url(#beamGrad)"/>
+            <!-- Wheels -->
+            <g id="wheelFL" transform="translate(43 145)"><rect class="wheel" x="-15" y="-42" width="30" height="83" rx="9"/><rect class="wheelRim" x="-10" y="-30" width="20" height="58" rx="6"/><path class="wheelSpoke" d="M-6 -19H6 M-6 -5H6 M-6 9H6"/></g>
+            <g id="wheelFR" transform="translate(287 145)"><rect class="wheel" x="-15" y="-42" width="30" height="83" rx="9"/><rect class="wheelRim" x="-10" y="-30" width="20" height="58" rx="6"/><path class="wheelSpoke" d="M-6 -19H6 M-6 -5H6 M-6 9H6"/></g>
+            <g id="wheelRL" transform="translate(43 425)"><rect class="wheel" x="-15" y="-42" width="30" height="83" rx="9"/><rect class="wheelRim" x="-10" y="-30" width="20" height="58" rx="6"/><path class="wheelSpoke" d="M-6 -19H6 M-6 -5H6 M-6 9H6"/></g>
+            <g id="wheelRR" transform="translate(287 425)"><rect class="wheel" x="-15" y="-42" width="30" height="83" rx="9"/><rect class="wheelRim" x="-10" y="-30" width="20" height="58" rx="6"/><path class="wheelSpoke" d="M-6 -19H6 M-6 -5H6 M-6 9H6"/></g>
+            <!-- Main body -->
+            <path class="carShell" d="M165 17 C130 17 111 31 101 59 L83 106 C76 124 73 149 73 180 L73 397 C73 438 82 479 99 512 C110 534 132 549 165 553 C198 549 220 534 231 512 C248 479 257 438 257 397 L257 180 C257 149 254 124 247 106 L229 59 C219 31 200 17 165 17Z"/>
+            <path d="M103 62 Q165 36 227 62 L240 111 Q165 98 90 111Z" fill="#315a73" opacity=".55"/>
+            <!-- front glass / windshield -->
+            <path class="glass" d="M104 91 Q165 72 226 91 L238 172 Q165 191 92 172Z"/>
+            <path d="M111 102 Q165 87 219 102" fill="none" stroke="#79a8bd" stroke-width="2" opacity=".45"/>
+            <path d="M92 178 Q165 194 238 178" fill="none" stroke="#83aabd" stroke-width="3" opacity=".7"/>
+            <!-- roof -->
+            <path class="carRoof" d="M101 202 Q165 188 229 202 L222 360 Q165 373 108 360Z"/>
+            <path class="glass" d="M111 214 Q165 202 219 214 L216 272 Q165 281 114 272Z"/>
+            <path class="glass" d="M114 290 Q165 299 216 290 L220 349 Q165 360 110 349Z"/>
+            <path d="M165 205V355" stroke="#4b748c" stroke-width="2" opacity=".65"/>
+            <path d="M104 201 Q165 185 226 201 M108 363 Q165 376 222 363" stroke="#78a8c0" stroke-width="2" fill="none"/>
+            <!-- mirrors -->
+            <path d="M79 153 Q55 143 54 164 Q58 179 79 174Z M251 153 Q275 143 276 164 Q272 179 251 174Z" fill="#1b3c54" stroke="#74a9c2" stroke-width="2"/>
+            <!-- door seams -->
+            <path class="doorOutline" d="M81 190 Q95 184 107 187 M223 187 Q235 184 249 190 M79 366 Q96 372 109 369 M221 369 Q234 372 251 366"/>
+            <path class="doorOutline" d="M85 190 L82 279 Q91 285 107 282 M245 190 L248 279 Q239 285 223 282 M82 284 L84 364 M248 284 L246 364"/>
+            <path class="doorOutline" d="M105 282 L225 282" opacity=".35"/>
+            <path d="M87 263 l13 0 M230 263 l13 0 M87 333 l13 0 M230 333 l13 0" stroke="#a7c4d2" stroke-width="3" stroke-linecap="round"/>
+            <!-- door leaf open indicators -->
+            <path id="doorLeafFL" class="doorLeaf" d="M82 190 L43 168 L40 260 L83 279"/>
+            <path id="doorLeafFR" class="doorLeaf" d="M248 190 L287 168 L290 260 L247 279"/>
+            <path id="doorLeafRL" class="doorLeaf" d="M84 285 L43 305 L45 365 L84 365"/>
+            <path id="doorLeafRR" class="doorLeaf" d="M246 285 L287 305 L285 365 L246 365"/>
+            <!-- rear window and boot -->
+            <path class="glass" d="M96 384 Q165 400 234 384 L224 454 Q165 474 106 454Z"/>
+            <path d="M108 462 Q165 480 222 462" stroke="#87b5c9" stroke-width="2" fill="none" opacity=".6"/>
+            <!-- front / rear lamps -->
+            <path id="headLampL" class="lamp" d="M91 73 Q105 63 119 72 L115 91 Q101 94 90 87Z"/>
+            <path id="headLampR" class="lamp" d="M211 72 Q225 63 239 73 L240 87 Q229 94 215 91Z"/>
+            <path id="tailLampL" class="tailLamp brakeLamp" d="M89 489 Q103 481 116 491 L122 510 Q105 518 93 507Z"/>
+            <path id="tailLampR" class="tailLamp brakeLamp" d="M214 491 Q227 481 241 489 L237 507 Q225 518 208 510Z"/><path id="reverseLampL" d="M104 506 L115 511" stroke="#d6f7ff" stroke-width="5" stroke-linecap="round" opacity=".2"/><path id="reverseLampR" d="M215 511 L226 506" stroke="#d6f7ff" stroke-width="5" stroke-linecap="round" opacity=".2"/>
+            <path id="indicatorFL" class="turnLamp" d="M76 115 Q85 108 91 116 L89 130 Q80 133 75 126Z"/><path id="indicatorFR" class="turnLamp" d="M239 116 Q246 108 254 115 L255 126 Q249 133 241 130Z"/>
+            <path id="indicatorRL" class="turnLamp" d="M77 462 Q86 457 93 465 L96 477 Q86 482 79 475Z"/><path id="indicatorRR" class="turnLamp" d="M237 465 Q244 457 253 462 L251 475 Q244 482 234 477Z"/>
+            <!-- bumpers and center marks -->
+            <path d="M128 22 Q165 13 202 22 M127 546 Q165 558 203 546" fill="none" stroke="#92b9ca" stroke-width="2" opacity=".55"/>
+            <text x="165" y="390" text-anchor="middle" class="carLabel">ARC DIGITAL TWIN</text>
+            <!-- transparent clickable door zones -->
+            <rect class="carHotspot" data-door="fl" x="73" y="185" width="36" height="97" rx="8"/><rect class="carHotspot" data-door="fr" x="221" y="185" width="36" height="97" rx="8"/><rect class="carHotspot" data-door="rl" x="73" y="284" width="36" height="87" rx="8"/><rect class="carHotspot" data-door="rr" x="221" y="284" width="36" height="87" rx="8"/>
+          </svg>
+        </div>
+        <div class="metricsFloat"><div class="metricChip"><small>Vehicle state</small><b id="stateMetric">Locked</b></div><div class="metricChip"><small>Doors</small><b id="doorMetric">4 / 4 closed</b></div><div class="metricChip"><small>Windows</small><b id="windowMetric">Closed</b></div></div>
+      </div>
+    </section>
+
+    <section class="panel rightPanel">
+      <div class="panelHead"><h3>Driver cockpit</h3><small>LIVE TELEMETRY</small></div>
+      <div class="panelBody">
+        <div class="gaugeBox">
+          <div class="gaugeHead"><span>VEHICLE SPEED</span><span id="gearRead">GEAR P</span></div>
+          <div class="speedRead"><strong id="speedRead">0</strong><span>km/h</span></div>
+          <div class="gaugeBar"><i id="speedBar"></i></div>
+          <div class="subMetrics" style="margin-top:10px"><div class="miniMetric"><small>ENGINE RPM</small><b id="rpmRead">0</b></div><div class="miniMetric"><small>DRIVE MODE</small><b id="driveRead">PARK</b></div></div>
+        </div>
+        <div class="controlBlock">
+          <div class="controlTop"><b>Powertrain</b><span id="engineState">ENGINE OFF</span></div>
+          <div class="modeRow"><button class="modeBtn active" data-gear="P">P</button><button class="modeBtn" data-gear="R">R</button><button class="modeBtn" data-gear="N">N</button><button class="modeBtn" data-gear="D">D</button></div>
+          <button class="btn primary wide" id="engineToggle" style="margin-top:9px">⏻ Start engine</button>
+        </div>
+        <div class="controlBlock">
+          <div class="controlTop"><b>Accelerator</b><span id="accelVal">0%</span></div><input class="range" type="range" id="accelerator" min="0" max="100" value="0"><div class="rangeLabels"><span>0%</span><span>Throttle input</span><span>100%</span></div>
+          <div class="controlTop" style="margin-top:12px"><b>Brake pedal</b><span id="brakeVal">0%</span></div><input class="range" type="range" id="brake" min="0" max="100" value="0"><div class="rangeLabels"><span>Released</span><span>Brake pressure</span><span>Full</span></div>
+        </div>
+        <div class="pedals"><div class="pedal"><div class="pedalVal" id="accelPedal">0%</div><small>ACCELERATOR</small><div class="pedalBar"><i id="accelPedalBar"></i></div></div><div class="pedal brake"><div class="pedalVal" id="brakePedal">0%</div><small>BRAKE</small><div class="pedalBar"><i id="brakePedalBar"></i></div></div></div>
+        <div class="controlBlock">
+          <div class="controlTop"><b>Steering wheel</b><span id="steerVal">0°</span></div><input class="range" type="range" id="steering" min="-45" max="45" value="0"><div class="rangeLabels"><span>Left</span><span>Direction</span><span>Right</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="bottomGrid">
+    <div class="panel bottomPanel"><div class="panelHead"><h3>Exterior systems</h3><small>LIGHTING & SIGNALS</small></div><div class="panelBody"><div class="toggleList">
+      <button class="toggle blue" id="headlights"><span class="ico">☼</span><b>Headlights</b><small id="headlightText">Off</small></button>
+      <button class="toggle" id="highbeam"><span class="ico">◉</span><b>High beam</b><small id="highbeamText">Off</small></button>
+      <button class="toggle" id="leftInd"><span class="ico">⇦</span><b>Left signal</b><small id="leftIndText">Off</small></button>
+      <button class="toggle" id="rightInd"><span class="ico">⇨</span><b>Right signal</b><small id="rightIndText">Off</small></button>
+      <button class="toggle" id="hazards"><span class="ico">⚠</span><b>Hazard lights</b><small id="hazardText">Off</small></button>
+      <button class="toggle red" id="brakeLights"><span class="ico">◌</span><b>Brake lights</b><small id="brakeLightText">Off</small></button>
+    </div></div></div>
+    <div class="panel bottomPanel"><div class="panelHead"><h3>Climate control</h3><small>HVAC SYSTEM</small></div><div class="panelBody">
+      <div class="hvacRow"><div><div class="eyebrow">Cabin target</div><div class="tempValue"><span id="tempRead">22</span><small> °C</small></div></div><button class="btn" id="acToggle">❄ AC Off</button></div>
+      <input class="range" type="range" min="16" max="30" value="22" id="temperature">
+      <div class="controlTop"><b>Fan speed</b><span id="fanText">Level 2</span></div><div class="fanBtns"><button data-fan="0">0</button><button data-fan="1">1</button><button class="active" data-fan="2">2</button><button data-fan="3">3</button><button data-fan="4">4</button><button data-fan="5">5</button></div>
+      <div class="sectionLabel">Air distribution</div><div class="fanBtns"><button class="active" data-air="face">Face</button><button data-air="feet">Feet</button><button data-air="both">Both</button><button data-air="defog">Defog</button></div>
+    </div></div>
+    <div class="panel bottomPanel"><div class="panelHead"><h3>System activity</h3><small>EVENT FEED</small></div><div class="panelBody"><div class="eventList" id="eventList"><div class="event good"><i></i><time>09:41:00</time><span>Digital twin initialised. Vehicle systems ready.</span></div></div><div class="sectionLabel" style="margin-top:10px">Simulation note</div><div style="font-size:10px;color:#849eb4">All vehicle states and messages are simulated in this training environment. No physical vehicle is connected.</div></div></div>
+  </section>
+  <div class="footerNote"><span>ARC · AutoSec Research Collective · Educational vehicle model</span><span>Digital twin v2.0 · Browser-based simulation</span></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const s={locked:true,engine:false,gear:'P',speed:0,rpm:0,accel:0,brake:0,steer:0,doors:{fl:false,fr:false,rl:false,rr:false},windows:false,headlights:false,highbeam:false,left:false,right:false,hazards:false,brakeLights:false,ac:false,temp:22,fan:2,air:'face',horn:false,locate:false,flash:false,blink:true};
+const doorNames={fl:'Front left',fr:'Front right',rl:'Rear left',rr:'Rear right'};let last=performance.now(),toastTimer,blinkTimer;
+function time(){return new Date().toLocaleTimeString('en-GB',{hour12:false})}
+function log(msg,type=''){let el=document.createElement('div');el.className='event '+type;el.innerHTML=`<i></i><time>${time()}</time><span>${msg}</span>`;$('eventList').prepend(el);while($('eventList').children.length>15)$('eventList').lastChild.remove()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function setClass(id,cls,on){$(id).classList.toggle(cls,on)}
+function update(){
+ $('phoneLockState').textContent=s.locked?'● VEHICLE LOCKED':'● VEHICLE UNLOCKED';$('phoneLockState').style.color=s.locked?'var(--green)':'var(--amber)';$('stateMetric').textContent=s.locked?'Locked':'Unlocked';
+ $('doorMetric').textContent=Object.values(s.doors).filter(v=>!v).length+' / 4 closed';$('windowMetric').textContent=s.windows?'Open':'Closed';
+ for(const k of Object.keys(s.doors)){$('state-'+k).textContent=(s.doors[k]?'Open':'Closed')+' · '+(s.locked?'Locked':'Unlocked');$('doorLeaf'+k.toUpperCase()).classList.toggle('open',s.doors[k]);}
+ $('speedRead').textContent=Math.round(s.speed);$('speedBar').style.width=Math.min(100,s.speed/180*100)+'%';$('rpmRead').textContent=Math.round(s.rpm).toLocaleString();$('gearRead').textContent='GEAR '+s.gear;$('driveRead').textContent=s.gear==='P'?'PARK':s.gear==='D'?'DRIVE':s.gear==='R'?'REVERSE':'NEUTRAL';$('engineState').textContent=s.engine?'ENGINE RUNNING':'ENGINE OFF';$('engineState').style.color=s.engine?'var(--green)':'var(--muted)';$('twinStatus').textContent=s.speed>1?'IN MOTION':s.engine?'IDLE':'PARKED';
+ $('accelVal').textContent=s.accel+'%';$('brakeVal').textContent=s.brake+'%';$('steerVal').textContent=s.steer+'°';$('accelPedal').textContent=s.accel+'%';$('brakePedal').textContent=s.brake+'%';$('accelPedalBar').style.width=s.accel+'%';$('brakePedalBar').style.width=s.brake+'%';
+ $('accelerator').value=s.accel;$('brake').value=s.brake;$('steering').value=s.steer;
+ document.querySelectorAll('[data-gear]').forEach(b=>b.classList.toggle('active',b.dataset.gear===s.gear));$('engineToggle').textContent=s.engine?'⏻ Stop engine':'⏻ Start engine';$('phoneStart').textContent=s.engine?'⏻ Stop engine':'⏻ Remote start';
+ setClass('headlights','active',s.headlights);$('headlightText').textContent=s.headlights?'On':'Off';setClass('highbeam','active',s.highbeam);$('highbeamText').textContent=s.highbeam?'On':'Off';
+ setClass('leftInd','active',s.left);$('leftIndText').textContent=s.left?'On':'Off';setClass('rightInd','active',s.right);$('rightIndText').textContent=s.right?'On':'Off';setClass('hazards','active',s.hazards);$('hazardText').textContent=s.hazards?'On':'Off';setClass('brakeLights','active',s.brakeLights||s.brake>0);$('brakeLightText').textContent=(s.brakeLights||s.brake>0)?'On':'Off';
+ const lampsOn=s.blink&&(s.left||s.hazards),rOn=s.blink&&(s.right||s.hazards);['indicatorFL','indicatorRL'].forEach(id=>$(id).classList.toggle('on',lampsOn));['indicatorFR','indicatorRR'].forEach(id=>$(id).classList.toggle('on',rOn));
+ $('headLampL').style.opacity=s.headlights?'1':'.48';$('headLampR').style.opacity=s.headlights?'1':'.48';$('beamL').classList.toggle('on',s.headlights);$('beamR').classList.toggle('on',s.headlights);$('beamL').style.opacity=s.highbeam?'1':'.45';$('beamR').style.opacity=s.highbeam?'1':'.45';
+ document.querySelectorAll('.brakeLamp').forEach(x=>x.classList.toggle('on',s.brakeLights||s.brake>0));
+ $('acToggle').textContent=s.ac?'❄ AC On':'❄ AC Off';$('acToggle').classList.toggle('active',s.ac);$('tempRead').textContent=s.temp;$('temperature').value=s.temp;$('fanText').textContent='Level '+s.fan;document.querySelectorAll('[data-fan]').forEach(b=>b.classList.toggle('active',+b.dataset.fan===s.fan));document.querySelectorAll('[data-air]').forEach(b=>b.classList.toggle('active',b.dataset.air===s.air));
+ $('phoneUnlock').classList.toggle('active',!s.locked);$('phoneLock').classList.toggle('active',s.locked);const yaw=s.speed>3?s.steer*(s.gear==='R'?-0.13:0.13):0;$('carWrap').style.transform=`translate(-50%,-48%) rotate(${yaw}deg)`;$('wheelFL').setAttribute('transform',`translate(43 145) rotate(${s.steer*.62})`);$('wheelFR').setAttribute('transform',`translate(287 145) rotate(${s.steer*.62})`);document.querySelectorAll('.glass').forEach(g=>g.style.opacity=s.windows?'.42':'1');$('reverseLampL').style.opacity=s.gear==='R'&&s.engine?'1':'.2';$('reverseLampR').style.opacity=s.gear==='R'&&s.engine?'1':'.2';$('stage').classList.toggle('moving',s.speed>3);$('stage').classList.toggle('reverse',s.gear==='R'&&s.speed>1);
+}
+function unlock(){s.locked=false;log('Central locking: vehicle unlocked.','good');toast('Vehicle unlocked');update()}
+function lock(){if(Object.values(s.doors).some(Boolean)){toast('Close all doors before locking');log('Lock request denied: a door is open.','warn');return}s.locked=true;log('Central locking: all doors secured.','good');toast('Vehicle locked');update()}
+function door(k){if(s.locked){unlock();log(doorNames[k]+' access requested; central locking released.','warn')}s.doors[k]=!s.doors[k];log(doorNames[k]+' door '+(s.doors[k]?'opened':'closed')+'.',s.doors[k]?'warn':'good');update()}
+function engineToggle(){if(!s.engine){if(s.locked){unlock()}s.engine=true;s.gear='P';log('Powertrain started. Engine at idle.','good');toast('Powertrain started')}else{if(s.speed>0){toast('Bring vehicle to a stop first');return}s.engine=false;s.accel=0;s.rpm=0;s.gear='P';log('Powertrain stopped.','warn');toast('Engine stopped')}update()}
+function bindToggle(id,key,msg){$(id).addEventListener('click',()=>{s[key]=!s[key];log(msg+ (s[key]?' enabled.':' disabled.'),s[key]?'good':'');update()})}
+bindToggle('headlights','headlights','Headlights');bindToggle('highbeam','highbeam','High beam');bindToggle('leftInd','left','Left turn signal');bindToggle('rightInd','right','Right turn signal');bindToggle('hazards','hazards','Hazard lights');bindToggle('brakeLights','brakeLights','Manual brake lights');bindToggle('acToggle','ac','Air conditioning');
+$('phoneUnlock').onclick=unlock;$('phoneLock').onclick=lock;$('engineToggle').onclick=engineToggle;$('phoneStart').onclick=engineToggle;
+$('phoneHorn').onclick=()=>{s.horn=true;s.flash=true;log('Remote horn and light flash activated.','warn');toast('Horn / flash activated');update();setTimeout(()=>{s.horn=false;s.flash=false;update()},900)};
+$('phoneLocate').onclick=()=>{s.locate=true;log('Vehicle location requested by mobile app.','good');toast('Vehicle located · Demo garage');setTimeout(()=>s.locate=false,1500)};
+$('openAll').onclick=()=>{if(s.locked)unlock();Object.keys(s.doors).forEach(k=>s.doors[k]=true);log('All four doors opened.','warn');update()};$('closeAll').onclick=()=>{Object.keys(s.doors).forEach(k=>s.doors[k]=false);log('All four doors closed.','good');update()};
+$('windowsDown').onclick=()=>{s.windows=true;log('All power windows lowered.');update()};$('windowsUp').onclick=()=>{s.windows=false;log('All power windows raised.');update()};
+document.querySelectorAll('[data-door]').forEach(b=>b.addEventListener('click',()=>door(b.dataset.door)));
+document.querySelectorAll('[data-gear]').forEach(b=>b.addEventListener('click',()=>{let g=b.dataset.gear;if(!s.engine&&g!=='P'){toast('Start the engine first');return}if(s.speed>1&&g!=='D'){toast('Stop vehicle before shifting');return}s.gear=g;log('Gear selector changed to '+g+'.');update()}));
+$('accelerator').addEventListener('input',e=>{s.accel=+e.target.value;if(s.accel>0&&!s.engine){s.accel=0;toast('Start engine before applying throttle')}update()});$('brake').addEventListener('input',e=>{s.brake=+e.target.value;s.brakeLights=s.brake>0;update()});$('steering').addEventListener('input',e=>{s.steer=+e.target.value;update()});$('temperature').addEventListener('input',e=>{s.temp=+e.target.value;update()});
+document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{s.fan=+b.dataset.fan;log('Cabin blower set to fan level '+s.fan+'.');update()});document.querySelectorAll('[data-air]').forEach(b=>b.onclick=()=>{s.air=b.dataset.air;log('HVAC air distribution set to '+s.air+'.');update()});
+$('resetAll').onclick=()=>{Object.assign(s,{locked:true,engine:false,gear:'P',speed:0,rpm:0,accel:0,brake:0,steer:0,doors:{fl:false,fr:false,rl:false,rr:false},windows:false,headlights:false,highbeam:false,left:false,right:false,hazards:false,brakeLights:false,ac:false,temp:22,fan:2,air:'face',horn:false,flash:false});log('Vehicle reset to default parked state.','good');update();toast('Vehicle reset')};
+function tick(now){let dt=Math.min((now-last)/1000,.08);last=now;if(s.engine){let gearFactor=s.gear==='D'?1:s.gear==='R'?.35:0;let target=s.accel*1.35*gearFactor;if(s.brake>0){s.speed=Math.max(0,s.speed-s.brake*.18*dt)}else if(gearFactor){s.speed+=(target-s.speed)*Math.min(1,dt*.65)}else{s.speed=Math.max(0,s.speed-2*dt)}if(s.gear==='P'||s.gear==='N')s.speed=Math.max(0,s.speed-7*dt);s.rpm=850+s.accel*55+(s.speed*17);if(!s.accel&&s.speed<1)s.rpm=850}else{s.speed=Math.max(0,s.speed-12*dt);s.rpm=0}if(s.speed<.4)s.speed=0;requestAnimationFrame(tick);updateMeters()}
+function updateMeters(){$('speedRead').textContent=Math.round(s.speed);$('speedBar').style.width=Math.min(100,s.speed/180*100)+'%';$('rpmRead').textContent=Math.round(s.rpm).toLocaleString();$('twinStatus').textContent=s.speed>1?'IN MOTION':s.engine?'IDLE':'PARKED';$('stage').classList.toggle('moving',s.speed>3)}
+setInterval(()=>{$('clock').textContent=time();s.blink=!s.blink;update()},500);setInterval(()=>{if(s.brake>0&&s.speed>0)log('Brake pressure applied · deceleration active.','warn')},5000);update();requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

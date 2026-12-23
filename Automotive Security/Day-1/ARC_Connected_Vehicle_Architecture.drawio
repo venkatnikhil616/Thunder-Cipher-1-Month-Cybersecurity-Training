@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="arc-vehicle-architecture" name="Connected Vehicle Architecture">
+    <mxGraphModel dx="1494" dy="968" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;fontColor=#14243A;fontSize=26;fontStyle=1;" value="CONNECTED VEHICLE — HIGH-LEVEL ARCHITECTURE" vertex="1">
+          <mxGeometry height="42" width="1100" x="70" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;fontColor=#526174;fontSize=15;" value="Representative teaching model • How external services connect to vehicle ECUs" vertex="1">
+          <mxGeometry height="28" width="1100" x="72" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;fillOpacity=100;strokeWidth=2;dashed=1;dashPattern=8 4;align=left;verticalAlign=top;spacingTop=14;spacingLeft=18;fontSize=17;fontStyle=1;strokeColor=#36393d;fontFamily=Verdana;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;VEHICLE SYSTEM" vertex="1">
+          <mxGeometry height="595" width="1460" x="70" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="driver" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontColor=#14243A;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;DRIVER / OWNER&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Human interaction&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="180" x="60" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="mobile" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEAFE;strokeColor=#7666C2;strokeWidth=1.5;fontColor=#30275C;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;MOBILE APP&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Remote commands • Account&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="220" x="400" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEAFE;strokeColor=#7666C2;strokeWidth=1.5;fontColor=#30275C;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;OEM CLOUD BACKEND&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Identity • API • Remote services&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="260" x="820" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="diag-tool" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontColor=#14243A;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;DIAGNOSTIC TOOL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Workshop / service access&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="245" x="1190" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="tcu" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF4F0;strokeColor=#16877B;strokeWidth=2;fontColor=#124E49;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;TCU&lt;/b&gt;&lt;br&gt;Telematics Control Unit&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Cellular connectivity • Remote services&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="270" x="250" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6A000;strokeWidth=2.5;fontColor=#684B00;fontSize=16;align=center;verticalAlign=middle;spacing=8;fontFamily=Verdana;" value="&lt;b&gt;CENTRAL GATEWAY&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Routes permitted communication&lt;br&gt;between vehicle networks&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="300" x="700" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="obd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontColor=#14243A;fontSize=14;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;OBD-II / SERVICE PORT&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Diagnostic access point&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="245" x="1190" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="canbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFF;strokeColor=#3973B9;strokeWidth=2;fontColor=#173F70;fontSize=14;align=center;verticalAlign=middle;fontFamily=Verdana;" value="&lt;b&gt;CAN / CAN FD NETWORK&lt;/b&gt;  •  Message-oriented in-vehicle communication" vertex="1">
+          <mxGeometry height="54" width="800" x="120" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="ethbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2FA;strokeColor=#2786A8;strokeWidth=2;fontColor=#14536B;fontSize=14;align=center;verticalAlign=middle;fontFamily=Verdana;" value="&lt;b&gt;AUTOMOTIVE ETHERNET&lt;/b&gt;  •  High-bandwidth network" vertex="1">
+          <mxGeometry height="54" width="450" x="1010" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="bcm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4E5;strokeColor=#4D9454;strokeWidth=1.8;fontColor=#24562A;fontSize=15;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;BCM&lt;/b&gt;&lt;br&gt;Body Control Module&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Locks • Windows • Lights&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="225" x="115" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="ecm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4E5;strokeColor=#4D9454;strokeWidth=1.8;fontColor=#24562A;fontSize=15;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;ECM / PCM&lt;/b&gt;&lt;br&gt;Powertrain Controller&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Engine / powertrain functions&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="225" x="380" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="abs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4E5;strokeColor=#4D9454;strokeWidth=1.8;fontColor=#24562A;fontSize=15;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;ABS / ESC&lt;/b&gt;&lt;br&gt;Chassis Controller&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Braking • Stability functions&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="225" x="645" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="ivi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4E5;strokeColor=#4D9454;strokeWidth=1.8;fontColor=#24562A;fontSize=15;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;IVI&lt;/b&gt;&lt;br&gt;Infotainment ECU&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Media • Navigation • Apps&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="205" x="1020" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="adas" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4E5;strokeColor=#4D9454;strokeWidth=1.8;fontColor=#24562A;fontSize=15;align=center;verticalAlign=middle;spacing=7;fontFamily=Verdana;" value="&lt;b&gt;ADAS ECU&lt;/b&gt;&lt;br&gt;Driver Assistance&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Sensor processing • Assistance&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="205" x="1260" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="lin-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9A69C7;strokeWidth=1.5;fontColor=#56316F;fontSize=13;align=center;verticalAlign=middle;spacing=6;fontFamily=Verdana;" value="&lt;b&gt;LIN subnetwork&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Example: BCM to door / window modules&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="345" x="115" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#334155;fontSize=13;align=left;verticalAlign=middle;spacing=10;fontFamily=Verdana;" value="&lt;b&gt;READING THE DIAGRAM&lt;/b&gt;  External services  •  Vehicle gateway  •  In-vehicle networks  •  ECUs&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Simplified reference architecture for teaching. Actual vehicle topologies vary by manufacturer and platform. Arrows show representative communication paths, not every possible connection.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="950" x="510" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e-driver-mobile" edge="1" parent="1" source="driver" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontColor=#475569;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="mobile" value="User interaction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mobile-cloud" edge="1" parent="1" source="mobile" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7666C2;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;fontColor=#51438D;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="cloud" value="Authenticated API request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cloud-tcu" edge="1" parent="1" source="cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16877B;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;fontColor=#12665D;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="tcu" value="Cellular connection">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="865" y="260" />
+              <mxPoint x="385" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-tcu-gateway" edge="1" parent="1" source="tcu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16877B;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#12665D;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="gateway" value="Vehicle communication">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-diag-obd" edge="1" parent="1" source="diag-tool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontColor=#475569;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="obd" value="Diagnostic connection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-obd-gw" edge="1" parent="1" source="obd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontColor=#475569;labelBackgroundColor=#FFFFFF;fontFamily=Verdana;" target="gateway" value="Diagnostic traffic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1315" y="500" />
+              <mxPoint x="800" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-can" edge="1" parent="1" source="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3973B9;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Verdana;" target="canbus" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gw-eth" edge="1" parent="1" source="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2786A8;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Verdana;" target="ethbus" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-can-bcm" edge="1" parent="1" source="canbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3973B9;strokeWidth=1.8;endArrow=block;endFill=1;fontFamily=Verdana;" target="bcm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-can-ecm" edge="1" parent="1" source="canbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3973B9;strokeWidth=1.8;endArrow=block;endFill=1;fontFamily=Verdana;" target="ecm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-can-abs" edge="1" parent="1" source="canbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3973B9;strokeWidth=1.8;endArrow=block;endFill=1;fontFamily=Verdana;" target="abs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-eth-ivi" edge="1" parent="1" source="ethbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2786A8;strokeWidth=1.8;endArrow=block;endFill=1;fontFamily=Verdana;" target="ivi" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-eth-adas" edge="1" parent="1" source="ethbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2786A8;strokeWidth=1.8;endArrow=block;endFill=1;fontFamily=Verdana;" target="adas" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bcm-lin" edge="1" parent="1" source="bcm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9A69C7;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontFamily=Verdana;" target="lin-note" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
